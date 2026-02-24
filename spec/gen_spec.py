@@ -114,6 +114,11 @@ def process_docs_gl_file(path):
                 variable['description'] = description
                 variable['versions'] = version_support[0]
                 variables.append(variable)
+            if 'gl_PointSize' in path:
+                variable = { 'name': 'gl_PointSize', 'type': 'float' }
+                variable['description'] = description
+                variable['versions'] = version_support[0]
+                variables.append(variable)
         else:
             for i, node in enumerate(soup.find_all(attrs={'class':'funcprototype-table'})):
                 prototype = parse_prototype(node.getText())
