@@ -2,7 +2,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-import pytest_subtests
+import _pytest.subtests as pytest_subtests
 
 
 base_directory = Path(__file__).parent.resolve()

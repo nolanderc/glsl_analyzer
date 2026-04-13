@@ -6,7 +6,7 @@ import typing
 import lsprotocol.types as lspt
 
 import pytest
-import pytest_subtests
+import _pytest.subtests as pytest_subtests
 import pytest_lsp
 
 
