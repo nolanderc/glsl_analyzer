@@ -1,4 +1,3 @@
-pytest
+pytest>=9
 pytest-lsp
-pytest-subtests
 typeguard
