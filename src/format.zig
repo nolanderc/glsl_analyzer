@@ -137,7 +137,7 @@ fn Writer(comptime ChildWriter: type) type {
                     self.writeSpace();
                 }
             } else {
-                const newline_chars = [_]u8{'\n'} ** 4;
+                const newline_chars: [4]u8 = @splat('\n');
                 try self.writeAll(newline_chars[0..newlines]);
             }
 

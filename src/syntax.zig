@@ -462,7 +462,7 @@ pub fn Lazy(comptime type_name: []const u8) type {
 
         fn encodeMatchResult(res: Match) [4]u8 {
             switch (@sizeOf(Match)) {
-                0...4 => return std.mem.toBytes(res) ++ [_]u8{0} ** (4 - @sizeOf(Match)),
+                0...4 => return std.mem.toBytes(res) ++ @as([4 - @sizeOf(Match)]u8, @splat(0)),
                 else => return .{ 0, 0, 0, 0 },
             }
         }

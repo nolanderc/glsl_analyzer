@@ -1030,7 +1030,7 @@ const precedence_level_map = blk: {
 };
 
 pub const infix_operators = blk: {
-    var set = TokenSet.initEmpty();
+    var set = TokenSet.empty;
     for (infix_operator_precedence) |level| for (level) |op| set.insert(op);
     break :blk set;
 };
@@ -1514,7 +1514,7 @@ pub const Tokenizer = struct {
             },
 
             else => {
-                comptime var valid_char = std.StaticBitSet(256).initEmpty();
+                comptime var valid_char = std.StaticBitSet(256).empty;
                 comptime {
                     @setEvalBranchQuota(2000);
                     for (std.ascii.whitespace) |c| valid_char.set(c);
